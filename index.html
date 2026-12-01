@@ -14,12 +14,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;overflow:hidden}
 body{font-family:"News",Georgia,serif;color:var(--bone);-webkit-font-smoothing:antialiased}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--night)}
-.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#020708;perspective:1700px}
+#world{position:absolute;inset:0;transform-style:preserve-3d}
+.slide{position:absolute;inset:0;visibility:hidden;transform-style:preserve-3d;background:transparent}
 .slide.active,.slide.leaving{visibility:visible}
 .slide.active{z-index:2}
-.bg{position:absolute;inset:-2%;background-size:cover;background-position:center;will-change:transform}
-.scrim{position:absolute;inset:0}
+.bg{position:absolute;inset:-14%;translate:0 0 -320px;background-size:cover;background-position:center;will-change:transform}
+.scrim{position:absolute;inset:-14%;translate:0 0 -310px}
 .sl{background:linear-gradient(90deg,rgba(4,12,14,.94) 0%,rgba(4,12,14,.78) 34%,rgba(4,12,14,.15) 62%,rgba(4,12,14,0) 100%)}
 .sb{background:linear-gradient(0deg,rgba(4,12,14,.92) 0%,rgba(4,12,14,.25) 30%,rgba(4,12,14,0) 50%)}
 .st{background:linear-gradient(180deg,rgba(4,12,14,.9) 0%,rgba(4,12,14,.5) 30%,rgba(4,12,14,.1) 55%,rgba(4,12,14,.55) 100%)}
@@ -30,9 +31,12 @@ h1{font-family:"Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppe
 .slide.in .ln>span{transform:none}
 .ln:nth-child(2)>span{transition-delay:.09s}.ln:nth-child(3)>span{transition-delay:.18s}.ln:nth-child(4)>span{transition-delay:.27s}
 .hot{color:var(--sodium)}
+.slide h1{translate:0 0 46px}.slide .voice,.slide .names,.slide .cap,.slide .lab,.slide .sig{translate:0 0 24px}
+.slide .tag{translate:0 0 120px}.slide .big,.slide .price{translate:0 0 80px}.slide .vote,.slide .verbs,.slide .confess{translate:0 0 60px}
+.slide .lane,.slide .route{translate:0 0 70px}.slide .rows{translate:0 0 30px}
 .voice{font-style:italic;font-weight:400;font-size:44px;line-height:1.18}
 .mono{font-family:"Mono",monospace}
-[data-step]{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+[data-step]{opacity:0;transform:translateY(46px) rotateX(-38deg);transform-origin:50% 100%;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 [data-step].on{opacity:1;transform:none;pointer-events:auto}
 [data-step].gone{opacity:0!important;transform:translateY(-20px)!important;pointer-events:none}
 body.print *{transition:none!important}
@@ -62,12 +66,12 @@ body.print #bar .ctl,body.print #help{display:none}
 #s2 .also small{order:-1;display:block;font-family:"News";font-weight:400;font-style:italic;font-size:34px;line-height:1.1;margin-top:10px;color:var(--bone)}
 /* s3 */
 #s3 h1{position:absolute;left:110px;top:70px;font-size:132px}
-#s3 .rows{position:absolute;left:0;right:0;top:232px}
-#s3 .row{height:143px;margin-bottom:10px;display:grid;grid-template-columns:110px 300px 470px 1fr;align-items:center;background:rgba(5,14,16,.84);backdrop-filter:blur(6px);transform:translateX(-60px)}
+#s3 .rows{position:absolute;left:-200px;right:-200px;top:232px}
+#s3 .row{height:143px;margin-bottom:10px;display:grid;grid-template-columns:310px 300px 470px 1fr;align-items:center;background:rgba(5,14,16,.86);transform:translateX(-160px) rotateY(18deg);transform-origin:0 50%}
 #s3 .row.on{transform:none}
 #s3 .row .c{font-family:"Mono";font-size:21px;letter-spacing:.06em;color:var(--dim);grid-column:2}
 #s3 .row .v{font-family:"Shoulders";font-weight:900;font-size:128px;line-height:.8;text-transform:uppercase;padding-top:10px}
-#s3 .row .f{font-size:30px;line-height:1.2;padding-right:110px}
+#s3 .row .f{font-size:30px;line-height:1.2;padding-right:330px}
 #s3 .row:nth-child(5) .v{color:var(--sodium)}
 /* s4 */
 #s4 h1{position:absolute;left:110px;top:120px;font-size:150px}
@@ -101,7 +105,7 @@ body.print #bar .ctl,body.print #help{display:none}
 #s7 .confess{position:absolute;left:116px;top:480px;width:860px}
 #s7 .confess p{font-style:italic;font-size:62px;line-height:1.08}
 #s7 .confess small{display:block;font-family:"Mono";font-size:20px;color:var(--dim);margin-top:22px;line-height:1.5}
-#stamp{position:absolute;left:1075px;top:722px;width:300px;text-align:center;font-family:"Shoulders";font-weight:900;font-size:52px;line-height:.9;text-transform:uppercase;color:#a3261a;border:7px solid #a3261a;padding:12px 10px 8px;transform:rotate(-19deg) skewX(-14deg) scale(3);opacity:0;mix-blend-mode:multiply;border-radius:6px}
+#stamp{position:absolute;left:65.5%;top:73%;translate:-50% -50%;width:350px;text-align:center;font-family:"Shoulders";font-weight:900;font-size:60px;line-height:.9;text-transform:uppercase;color:#a3261a;border:7px solid #a3261a;padding:12px 10px 8px;transform:rotate(-19deg) skewX(-14deg) scale(3);opacity:0;border-radius:6px}
 #stamp small{display:block;font-family:"Mono";font-size:14px;letter-spacing:.06em;margin-top:6px}
 /* vote */
 .vote{position:absolute;left:116px;top:330px;width:960px}
@@ -134,12 +138,11 @@ body.print #bar .ctl,body.print #help{display:none}
 #notes .h{font-family:"Mono";font-size:16px;color:var(--sodium);margin-bottom:12px}
 #notes .b{font-size:28px;line-height:1.42;white-space:pre-line}
 #help{position:absolute;left:110px;top:26px;z-index:32;font-family:"Mono";font-size:13px;color:rgba(241,233,218,.45)}
-#wipe{position:absolute;inset:0;z-index:10;background:var(--oxide);transform:translateX(-101%);pointer-events:none}
-#wipe:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 6px,transparent 6px 46px)}
 </style>
 </head>
 <body>
 <div id="stage">
+<div id="world">
 
 <section class="slide" id="s1" data-who="GASPARD" data-time="0:35" data-src="Sources: IRIS Merlin, European Audiovisual Observatory (2025); The Walt Disney Company and OpenAI, 11 Dec 2025.">
   <div class="bg" style="background-image:url(assets/s1.jpg)"></div><div class="scrim sl"></div>
@@ -182,10 +185,10 @@ body.print #bar .ctl,body.print #help{display:none}
 <section class="slide" id="s5" data-who="MARIE" data-time="1:10" data-src="Sources: IRIS Merlin (2025); Disney and OpenAI, 11 Dec 2025; Adobe, Firefly approach; Getty Images v Stability AI [2025] EWHC 2863 (Ch).">
   <div class="bg" style="background-image:url(assets/s5.jpg)"></div><div class="scrim st"></div>
   <h1><span class="ln"><span>Four lanes <span class="hot">into the AI market.</span></span></span></h1>
-  <div class="lane" data-step="1" style="left:55px"><div class="v">Litigate</div><div class="w">Disney, Universal</div><div class="f">Sue Midjourney. It raises the price of taking.</div><i class="drop"></i></div>
-  <div class="lane" data-step="2" style="left:410px"><div class="v">License</div><div class="w">Disney × OpenAI</div><div class="f">Rent out the catalogue, take a stake.</div><i class="drop"></i></div>
-  <div class="lane" data-step="3" style="left:775px"><div class="v">Build</div><div class="w">Adobe Firefly</div><div class="f">Own model, licensed data, contributors paid.</div><i class="drop"></i></div>
-  <div class="lane" data-step="4" style="left:1130px"><div class="v">Offshore</div><div class="w">Stability AI</div><div class="f">Train outside the UK. London could not judge the training.</div><i class="drop"></i></div>
+  <div class="lane" data-step="1" style="left:21px"><div class="v">Litigate</div><div class="w">Disney, Universal</div><div class="f">Sue Midjourney. It raises the price of taking.</div><i class="drop"></i></div>
+  <div class="lane" data-step="2" style="left:413px"><div class="v">License</div><div class="w">Disney × OpenAI</div><div class="f">Rent out the catalogue, take a stake.</div><i class="drop"></i></div>
+  <div class="lane" data-step="3" style="left:790px"><div class="v">Build</div><div class="w">Adobe Firefly</div><div class="f">Own model, licensed data, contributors paid.</div><i class="drop"></i></div>
+  <div class="lane" data-step="4" style="left:1166px"><div class="v">Offshore</div><div class="w">Stability AI</div><div class="f">Train outside the UK. London could not judge the training.</div><i class="drop"></i></div>
   <p class="voice ladder" data-step="5">Like any entry mode: each lane gives more control, and more exposure.</p>
 </section>
 
@@ -199,8 +202,7 @@ body.print #bar .ctl,body.print #help{display:none}
 </section>
 
 <section class="slide" id="s7" data-who="RAPHAËL" data-time="1:15" data-src="Photographs: generated with AI (GPT Image, via Higgsfield) for this presentation. Debate case written by the group.">
-  <div class="bg" style="background-image:url(assets/s7.jpg)"></div><div class="scrim sl"></div>
-  <div id="stamp"><span id="stampT">Pay the artists</span><small>BRASÍLIA, 02 DEC 2026</small></div>
+  <div class="bg" style="background-image:url(assets/s7.jpg)"><div id="stamp"><span id="stampT">Pay the artists</span><small>BRASÍLIA, 02 DEC 2026</small></div></div><div class="scrim sl"></div>
   <h1><span class="ln"><span>Your stamp.</span></span></h1>
   <div class="verbs" data-step="0">
     <div><b>Trace</b><span>Know where your content comes from, like a supply chain.</span></div>
@@ -212,7 +214,7 @@ body.print #bar .ctl,body.print #help{display:none}
   <div class="vote" data-step="2" id="v2"></div>
 </section>
 
-<div id="wipe"></div>
+</div>
 <div class="grain"></div>
 <div id="help">→ next · N notes · T timer · F full screen</div>
 <div id="timer">00:00 / 07:00</div>
@@ -264,11 +266,24 @@ function meta(){const s=S[cur];document.getElementById('src').textContent=s.data
 function enter(s){s.classList.add('active');void s.offsetWidth;s.classList.add('in');
   if(!PRINT){gsap.fromTo(s.querySelector('.bg'),{scale:1},{scale:1.09,duration:26,ease:'none'});
     if(s.id==='s2'){const o={v:0};gsap.to(o,{v:24,duration:1.6,delay:.5,ease:'power2.out',onUpdate:()=>document.getElementById('n24').textContent=Math.round(o.v)})}}}
-function go(n,st){if(busy||n<0||n>=S.length)return;const old=S[cur],nw=S[n];
-  const swap=()=>{old.classList.remove('active','in','leaving');gsap.killTweensOf(old.querySelector('.bg'));cur=n;step=st;priceState=null;applySteps(nw,st);enter(nw);meta();if(n===6)document.getElementById('stamp').style.opacity=0};
-  if(PRINT||old===nw){swap();return}
-  busy=true;gsap.timeline({onComplete:()=>busy=false}).set('#wipe',{xPercent:0,x:0,transform:'translateX(-101%)'})
-    .to('#wipe',{x:'101%',duration:.5,ease:'power3.in',onComplete:swap}).to('#wipe',{x:'203%',duration:.6,ease:'power3.out'})}
+const T={rot:0,pull:0,k:1};const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n,st){if(busy||n<0||n>=S.length)return;const old=S[cur],nw=S[n],dir=n>cur?1:-1;
+  const prep=()=>{cur=n;step=st;priceState=null;applySteps(nw,st);meta();if(n===6)document.getElementById('stamp').style.opacity=0};
+  if(PRINT||RM||old===nw){old.classList.remove('active','in');prep();enter(nw);return}
+  busy=true;old._a=0;nw._a=90*dir;old.classList.add('leaving');old.classList.remove('active');prep();nw.classList.add('active');
+  gsap.timeline().to(T,{k:0,duration:.2},0).to(T,{rot:-90*dir,duration:1.2,ease:'power3.inOut'},0)
+    .to(T,{pull:620,duration:.6,ease:'power2.out'},0).to(T,{pull:0,duration:.6,ease:'power2.in'},.6)
+    .call(()=>enter(nw),null,.72)
+    .call(()=>{old.classList.remove('leaving','in');gsap.killTweensOf(old.querySelector('.bg'));old._a=0;nw._a=0;T.rot=0;busy=false},null,1.2)
+    .to(T,{k:1,duration:1.2,ease:'power2.out'},1.2)}
+let mx=0,my=0,cx=0,cy=0,lastM=-1e9;
+addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;lastM=performance.now()});
+gsap.ticker.add(()=>{const t=performance.now()/1000,idle=performance.now()-lastM>3500;
+  const tx=idle?Math.sin(t*.42)*.9:mx,ty=idle?Math.sin(t*.31+1)*.7:my;cx+=(tx-cx)*.04;cy+=(ty-cy)*.04;
+  const k=(PRINT||RM)?0:T.k;
+  document.getElementById('world').style.transform=`translateZ(${-960-T.pull}px) rotateY(${T.rot}deg)`;
+  S.forEach((s,i)=>{if(!s.classList.contains('active')&&!s.classList.contains('leaving'))return;const me=i===cur?k:0;
+    s.style.transform=`rotateY(${s._a||0}deg) translateZ(960px) rotateX(${-cy*2.2*me}deg) rotateY(${cx*3.4*me}deg)`})});
 function next(){if(busy)return;const m=maxStep(S[cur]);if(step<m){step++;applySteps(S[cur],step);meta()}else go(cur+1,0)}
 function prev(){if(busy)return;if(step>0){step--;applySteps(S[cur],step);meta()}else if(cur>0)go(cur-1,maxStep(S[cur-1]))}
 function voting(){return (cur===1&&step===2)?'a':(cur===6&&step===2)?'b':null}
