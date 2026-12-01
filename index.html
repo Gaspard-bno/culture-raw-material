@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture is the new raw material</title>
+<link rel="preload" as="image" href="assets/s1.jpg">
+<style>
+@font-face{font-family:"Shoulders";src:url(assets/BigShouldersDisplay.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"News";src:url(assets/Newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal}
+@font-face{font-family:"News";src:url(assets/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic}
+@font-face{font-family:"Mono";src:url(assets/SpaceMono-Regular.woff2) format("woff2")}
+:root{--night:#071316;--bone:#F1E9DA;--sodium:#F7A531;--oxide:#C4472B;--teal:#2D7377;--dim:#9FB0AD}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:"News",Georgia,serif;color:var(--bone);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--night)}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.slide.active,.slide.leaving{visibility:visible}
+.slide.active{z-index:2}
+.bg{position:absolute;inset:-2%;background-size:cover;background-position:center;will-change:transform}
+.scrim{position:absolute;inset:0}
+.sl{background:linear-gradient(90deg,rgba(4,12,14,.94) 0%,rgba(4,12,14,.78) 34%,rgba(4,12,14,.15) 62%,rgba(4,12,14,0) 100%)}
+.sb{background:linear-gradient(0deg,rgba(4,12,14,.92) 0%,rgba(4,12,14,.25) 30%,rgba(4,12,14,0) 50%)}
+.st{background:linear-gradient(180deg,rgba(4,12,14,.9) 0%,rgba(4,12,14,.5) 30%,rgba(4,12,14,.1) 55%,rgba(4,12,14,.55) 100%)}
+.grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1{font-family:"Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;font-size:196px}
+.ln{display:block;overflow:hidden;padding-top:.06em}
+.ln>span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.slide.in .ln>span{transform:none}
+.ln:nth-child(2)>span{transition-delay:.09s}.ln:nth-child(3)>span{transition-delay:.18s}.ln:nth-child(4)>span{transition-delay:.27s}
+.hot{color:var(--sodium)}
+.voice{font-style:italic;font-weight:400;font-size:44px;line-height:1.18}
+.mono{font-family:"Mono",monospace}
+[data-step]{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+[data-step].on{opacity:1;transform:none;pointer-events:auto}
+[data-step].gone{opacity:0!important;transform:translateY(-20px)!important;pointer-events:none}
+body.print *{transition:none!important}
+body.print #bar .ctl,body.print #help{display:none}
+/* shipping tag */
+.tag{background:var(--bone);color:#101a1c;padding:20px 26px 22px 30px;position:relative;width:560px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.tag:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--oxide)}
+.tag .d{font-family:"Mono";font-size:19px;letter-spacing:.04em;color:#5a6563}
+.tag .t{font-family:"Shoulders";font-weight:800;font-size:54px;line-height:.95;text-transform:uppercase;margin:6px 0 8px}
+.tag .m{font-size:25px;line-height:1.25}
+/* s1 */
+#s1 h1{position:absolute;left:110px;top:150px;font-size:206px}
+#s1 .voice{position:absolute;left:116px;top:742px;width:800px}
+#s1 .names{position:absolute;left:116px;bottom:118px;font-family:"Mono";font-size:21px;line-height:1.55;color:var(--bone)}
+#s1 .names i{font-style:normal;color:var(--dim)}
+#s1 .t1{position:absolute;left:1005px;top:40px;width:440px;transform:rotate(-2deg) translateY(26px)}
+#s1 .t1.on{transform:rotate(-2deg)}
+#s1 .t2{position:absolute;left:1240px;top:740px;transform:rotate(1.5deg) translateY(26px)}
+#s1 .t2.on{transform:rotate(1.5deg)}
+#s1 .t2:before{background:var(--teal)}
+/* s2 */
+#s2 h1{position:absolute;left:110px;top:120px;font-size:170px}
+#s2 .big{position:absolute;left:104px;top:440px;font-family:"Shoulders";font-weight:900;font-size:430px;line-height:.8;color:var(--sodium);letter-spacing:-.02em}
+#s2 .cap{position:absolute;left:116px;top:808px;width:760px;font-size:38px;line-height:1.2}
+#s2 .cap b{font-weight:600}
+#s2 .also{position:absolute;left:116px;top:950px;font-family:"Shoulders";font-weight:800;font-size:64px;line-height:.85;color:var(--bone);display:flex;align-items:baseline;gap:16px}
+#s2 .also small{order:-1;display:block;font-family:"News";font-weight:400;font-style:italic;font-size:34px;line-height:1.1;margin-top:10px;color:var(--bone)}
+/* s3 */
+#s3 h1{position:absolute;left:110px;top:70px;font-size:132px}
+#s3 .rows{position:absolute;left:0;right:0;top:232px}
+#s3 .row{height:143px;margin-bottom:10px;display:grid;grid-template-columns:110px 300px 470px 1fr;align-items:center;background:rgba(5,14,16,.84);backdrop-filter:blur(6px);transform:translateX(-60px)}
+#s3 .row.on{transform:none}
+#s3 .row .c{font-family:"Mono";font-size:21px;letter-spacing:.06em;color:var(--dim);grid-column:2}
+#s3 .row .v{font-family:"Shoulders";font-weight:900;font-size:128px;line-height:.8;text-transform:uppercase;padding-top:10px}
+#s3 .row .f{font-size:30px;line-height:1.2;padding-right:110px}
+#s3 .row:nth-child(5) .v{color:var(--sodium)}
+/* s4 */
+#s4 h1{position:absolute;left:110px;top:120px;font-size:150px}
+#s4 .price{position:absolute;left:104px;top:500px;font-family:"Shoulders";font-weight:900;font-size:330px;line-height:.8;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#s4 .lab{position:absolute;left:116px;top:800px;width:900px;font-size:38px;line-height:1.2;height:100px}
+#s4 .lab span{position:absolute;left:0;top:0;transition:opacity .5s}
+#s4 .lab b{font-weight:600}
+#s4 .q{position:absolute;left:116px;top:935px}
+/* s5 */
+#s5 h1{position:absolute;left:110px;top:70px;font-size:132px}
+#s5 .lane{position:absolute;top:300px;width:400px;text-align:center}
+#s5 .lane .v{font-family:"Shoulders";font-weight:900;font-size:86px;line-height:.85;text-transform:uppercase}
+#s5 .lane .w{font-family:"Mono";font-size:20px;color:var(--sodium);margin:10px 0 8px}
+#s5 .lane .f{font-size:26px;line-height:1.2;padding:0 20px}
+#s5 .lane i.drop{display:block;width:2px;height:120px;background:var(--bone);margin:16px auto 0;opacity:.7}
+#s5 .ladder{position:absolute;left:110px;right:110px;bottom:110px;text-align:center}
+/* s6 */
+#s6 h1{position:absolute;left:110px;top:90px;font-size:170px}
+#s6 .route{position:absolute;top:470px;width:520px;text-align:center}
+#s6 .route .v{font-family:"Shoulders";font-weight:900;font-size:74px;line-height:.88;text-transform:uppercase}
+#s6 .route .f{font-size:27px;line-height:1.2;margin-top:10px;padding:0 30px}
+#s6 .route i.drop{display:block;width:2px;height:130px;background:var(--bone);margin:14px auto 0;opacity:.7}
+#s6 .sig{position:absolute;left:110px;bottom:112px;width:1250px;font-size:30px;line-height:1.25}
+#s6 .sig b{font-family:"Mono";font-weight:400;font-size:21px;color:var(--sodium);margin-right:12px}
+/* s7 */
+#s7 h1{position:absolute;left:110px;top:110px;font-size:170px}
+#s7 .verbs{position:absolute;left:116px;top:470px;width:900px}
+#s7 .verbs div{display:grid;grid-template-columns:270px 1fr;align-items:baseline;padding:9px 0}
+#s7 .verbs b{font-family:"Shoulders";font-weight:900;font-size:80px;line-height:.9;text-transform:uppercase;color:var(--sodium)}
+#s7 .verbs span{font-size:32px;line-height:1.2}
+#s7 .confess{position:absolute;left:116px;top:480px;width:860px}
+#s7 .confess p{font-style:italic;font-size:62px;line-height:1.08}
+#s7 .confess small{display:block;font-family:"Mono";font-size:20px;color:var(--dim);margin-top:22px;line-height:1.5}
+#stamp{position:absolute;left:1075px;top:722px;width:300px;text-align:center;font-family:"Shoulders";font-weight:900;font-size:52px;line-height:.9;text-transform:uppercase;color:#a3261a;border:7px solid #a3261a;padding:12px 10px 8px;transform:rotate(-19deg) skewX(-14deg) scale(3);opacity:0;mix-blend-mode:multiply;border-radius:6px}
+#stamp small{display:block;font-family:"Mono";font-size:14px;letter-spacing:.06em;margin-top:6px}
+/* vote */
+.vote{position:absolute;left:116px;top:330px;width:960px}
+.vote .case{font-size:46px;line-height:1.1;font-weight:500}
+.vote .case i{color:var(--sodium)}
+.vote .o{display:grid;grid-template-columns:86px 1fr;margin-top:26px;align-items:start}
+.vote .L{font-family:"Shoulders";font-weight:900;font-size:100px;line-height:.8;color:var(--sodium)}
+.vote .tx{font-size:32px;line-height:1.15}.vote .tx b{font-weight:600}
+.vote .bar{display:grid;grid-template-columns:90px 1fr 130px;align-items:center;gap:12px;font-family:"Mono";font-size:17px;color:var(--dim);margin-top:7px}
+.vote .trk{height:20px;background:rgba(241,233,218,.14);position:relative}
+.vote .fil{position:absolute;left:0;top:0;bottom:0;background:var(--sodium);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.vote .bar.was .fil{background:var(--dim)}
+.vote .val{color:var(--bone);text-align:right}
+.vote .hint{font-family:"Mono";font-size:17px;color:var(--dim);margin-top:26px;min-height:26px}
+.vote .hint b{color:var(--sodium);font-weight:400}
+#s2 .vote{top:300px}
+/* bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 110px;font-family:"Mono";font-size:16px;color:var(--dim);background:linear-gradient(0deg,rgba(4,12,14,.9),rgba(4,12,14,0))}
+#bar .src{max-width:1150px;line-height:1.3}
+#bar .ctl{display:flex;gap:10px;align-items:center}
+#bar button{font-family:"Mono";font-size:15px;background:transparent;color:var(--bone);border:1px solid rgba(241,233,218,.5);padding:8px 14px;cursor:pointer}
+#bar button:hover{background:var(--bone);color:var(--night)}
+#bar button:focus-visible{outline:2px solid var(--sodium);outline-offset:2px}
+#cnt{color:var(--bone);margin-right:10px;letter-spacing:.08em}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--sodium);z-index:31;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#timer{position:absolute;top:26px;right:110px;z-index:32;font-family:"Mono";font-size:20px;padding:6px 12px;background:rgba(4,12,14,.8);border:1px solid var(--bone);display:none}
+#timer.on{display:block}#timer.late{background:var(--oxide);border-color:var(--oxide)}
+#notes{position:absolute;left:0;right:0;bottom:0;height:370px;z-index:40;background:rgba(3,9,10,.96);padding:32px 110px;transform:translateY(100%);transition:transform .25s;overflow:auto;border-top:3px solid var(--sodium)}
+#notes.on{transform:none}
+#notes .h{font-family:"Mono";font-size:16px;color:var(--sodium);margin-bottom:12px}
+#notes .b{font-size:28px;line-height:1.42;white-space:pre-line}
+#help{position:absolute;left:110px;top:26px;z-index:32;font-family:"Mono";font-size:13px;color:rgba(241,233,218,.45)}
+#wipe{position:absolute;inset:0;z-index:10;background:var(--oxide);transform:translateX(-101%);pointer-events:none}
+#wipe:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 6px,transparent 6px 46px)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" id="s1" data-who="GASPARD" data-time="0:35" data-src="Sources: IRIS Merlin, European Audiovisual Observatory (2025); The Walt Disney Company and OpenAI, 11 Dec 2025.">
+  <div class="bg" style="background-image:url(assets/s1.jpg)"></div><div class="scrim sl"></div>
+  <h1><span class="ln"><span>Culture is</span></span><span class="ln"><span>the new</span></span><span class="ln"><span class="hot">raw material.</span></span></h1>
+  <p class="voice">Who gets paid when AI mines creativity?</p>
+  <div class="names">Gaspard Pierre Benjamin Bonneau<br>Marie Caboche<br>Raphaël Brodeur<br><i>Future Trends, Global Strategy, Prof. João Nyegray, FAE, 2 December 2026</i></div>
+  <div class="tag t1" data-step="1"><div class="d">11 June 2025, Los Angeles</div><div class="t">Disney sues</div><div class="m">Disney and Universal take the AI image maker Midjourney to court.</div></div>
+  <div class="tag t2" data-step="2"><div class="d">11 December 2025, six months later</div><div class="t">Disney signs</div><div class="m">200+ characters licensed to OpenAI. Disney invests $1 billion in it.</div></div>
+</section>
+
+<section class="slide" id="s2" data-who="GASPARD" data-time="1:05" data-src="Source: CISAC / PMP Strategy, global economic study on AI and creators, 4 Dec 2024.">
+  <div class="bg" style="background-image:url(assets/s2.jpg)"></div><div class="scrim sl"></div>
+  <h1><span class="ln"><span>Every work</span></span><span class="ln"><span>is ore.</span></span></h1>
+  <div data-step="0" class="keep"><div class="big"><span id="n24">24</span>%</div>
+  <p class="cap">of <b>music creators’ revenue</b> at risk from generative AI by 2028.</p></div>
+  <div class="also keep" data-step="1">21%<small>Film and TV:</small></div>
+  <div class="vote" data-step="2" id="v1"></div>
+</section>
+
+<section class="slide" id="s3" data-who="GASPARD" data-time="1:00" data-src="Sources: IBA, 13 Oct 2026; Bloomberg Law, 20 Jul 2026; European Commission (AI Act); Munich Regional Court, 11 Nov 2025; CMS (China); Brazilian Congress, 3 Aug 2026.">
+  <div class="bg" style="background-image:url(assets/s3.jpg)"></div><div class="scrim st"></div>
+  <h1><span class="ln"><span>One cargo. <span class="hot">Five customs.</span></span></span></h1>
+  <div class="rows">
+    <div class="row" data-step="1"><div class="c">Japan</div><div class="v">Free</div><div class="f">Training on protected works is broadly allowed (Article 30-4).</div></div>
+    <div class="row" data-step="2"><div class="c">United States</div><div class="v">Sue</div><div class="f">The courts decide. Anthropic settled with authors for $1.5 billion.</div></div>
+    <div class="row" data-step="3"><div class="c">European Union</div><div class="v">Disclose</div><div class="f">The AI Act demands a public summary of training data. Munich ruled against OpenAI.</div></div>
+    <div class="row" data-step="4"><div class="c">China</div><div class="v">Label</div><div class="f">Every AI-generated image must carry a label, since 1 September 2025.</div></div>
+    <div class="row" data-step="5"><div class="c">Brazil</div><div class="v">Pay?</div><div class="f">Bill PL 2338: opt-out and payment for authors. Passed the Senate, waiting in the Chamber.</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s4" data-who="MARIE" data-time="0:50" data-src="Sources: Bloomberg Law, Anthropic settlement final approval, 20 Jul 2026; 17 U.S. Code § 504(c), Cornell LII.">
+  <div class="bg" style="background-image:url(assets/s4.jpg)"></div><div class="scrim sl"></div>
+  <h1><span class="ln"><span>What is one</span></span><span class="ln"><span>book worth?</span></span></h1>
+  <div class="price" data-step="0">$<span id="price">3,000</span></div>
+  <div class="lab" data-step="0"><span id="labA">paid to authors <b>per book</b> in the Anthropic settlement (about).</span><span id="labB" style="opacity:0">maximum damages <b>per work</b> for wilful infringement in the US.</span></div>
+  <p class="voice q" data-step="2">Is it cheaper to pay creators before, or after?</p>
+</section>
+
+<section class="slide" id="s5" data-who="MARIE" data-time="1:10" data-src="Sources: IRIS Merlin (2025); Disney and OpenAI, 11 Dec 2025; Adobe, Firefly approach; Getty Images v Stability AI [2025] EWHC 2863 (Ch).">
+  <div class="bg" style="background-image:url(assets/s5.jpg)"></div><div class="scrim st"></div>
+  <h1><span class="ln"><span>Four lanes <span class="hot">into the AI market.</span></span></span></h1>
+  <div class="lane" data-step="1" style="left:55px"><div class="v">Litigate</div><div class="w">Disney, Universal</div><div class="f">Sue Midjourney. It raises the price of taking.</div><i class="drop"></i></div>
+  <div class="lane" data-step="2" style="left:410px"><div class="v">License</div><div class="w">Disney × OpenAI</div><div class="f">Rent out the catalogue, take a stake.</div><i class="drop"></i></div>
+  <div class="lane" data-step="3" style="left:775px"><div class="v">Build</div><div class="w">Adobe Firefly</div><div class="f">Own model, licensed data, contributors paid.</div><i class="drop"></i></div>
+  <div class="lane" data-step="4" style="left:1130px"><div class="v">Offshore</div><div class="w">Stability AI</div><div class="f">Train outside the UK. London could not judge the training.</div><i class="drop"></i></div>
+  <p class="voice ladder" data-step="5">Like any entry mode: each lane gives more control, and more exposure.</p>
+</section>
+
+<section class="slide" id="s6" data-who="RAPHAËL" data-time="0:40" data-src="Sources: Ministério da Cultura, Câmara special committee on PL 2338, 2 Sept 2025; Paul Weiss, 24 Nov 2025 (Like Company v Google, C-250/25).">
+  <div class="bg" style="background-image:url(assets/s6.jpg)"></div><div class="scrim st"></div>
+  <h1><span class="ln"><span>2030: <span class="hot">three routes.</span></span></span></h1>
+  <div class="route" data-step="1" style="left:55px"><div class="v">Licence economy</div><div class="f">AI pays, like streaming. Collective societies share it out.</div><i class="drop"></i></div>
+  <div class="route" data-step="2" style="left:725px"><div class="v">One model per bloc</div><div class="f">American, European, Chinese. Global firms run several.</div><i class="drop"></i></div>
+  <div class="route" data-step="3" style="left:1345px"><div class="v">Permissive race</div><div class="f">The most open countries attract the labs.</div><i class="drop"></i></div>
+  <p class="sig" data-step="4"><b>Watch</b>Brazil’s vote on PL 2338, and the EU Court of Justice (case C-250/25), not expected before 2027.</p>
+</section>
+
+<section class="slide" id="s7" data-who="RAPHAËL" data-time="1:15" data-src="Photographs: generated with AI (GPT Image, via Higgsfield) for this presentation. Debate case written by the group.">
+  <div class="bg" style="background-image:url(assets/s7.jpg)"></div><div class="scrim sl"></div>
+  <div id="stamp"><span id="stampT">Pay the artists</span><small>BRASÍLIA, 02 DEC 2026</small></div>
+  <h1><span class="ln"><span>Your stamp.</span></span></h1>
+  <div class="verbs" data-step="0">
+    <div><b>Trace</b><span>Know where your content comes from, like a supply chain.</span></div>
+    <div><b>License</b><span>Price your archive before someone takes it.</span></div>
+    <div><b>Choose</b><span>Where you train is a location decision.</span></div>
+    <div><b>Label</b><span>Transparency becomes part of the brand.</span></div>
+  </div>
+  <div class="confess" data-step="1"><p>One confession. Every photograph you just saw was generated by AI. We paid no photographer.</p><small>Made with GPT Image via Higgsfield, 2 credits each. Trained on whose work? We do not know.</small></div>
+  <div class="vote" data-step="2" id="v2"></div>
+</section>
+
+<div id="wipe"></div>
+<div class="grain"></div>
+<div id="help">→ next · N notes · T timer · F full screen</div>
+<div id="timer">00:00 / 07:00</div>
+<div id="bar"><span class="src" id="src"></span><span class="ctl"><span id="cnt">1 / 7</span><button id="bp" aria-label="Previous">← Previous</button><button id="bn" aria-label="Next">Next →</button></span></div>
+<div id="prog"></div>
+<div id="notes"><div class="h" id="nh"></div><div class="b" id="nb"></div></div>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script>
+const NOTES=[
+"June 2025. Disney sues an AI company, Midjourney. [→]\nDecember 2025. Disney licenses two hundred characters to another AI company, OpenAI, and invests one billion dollars in it. [→]\nSame company. Six months. Two opposite moves.\nBrazil knows what it means to export raw materials. Today there is a new one, and it is culture.",
+"Every song, every picture, every film is now ore for AI models.\nSo the question is not \"can AI create?\". It is: who gets paid, and under which law?\nA study for CISAC, the world body of authors' societies: by 2028, 24% of music creators' revenue is at risk. [→] Film and TV: 21%.\n[→] Quick vote before we go on. Read the case. Hands up: A... B... C. We ask again at the end.",
+"Send the same cargo through five customs. [→ for each]\nJapan: free. Training is broadly allowed.\nUnited States: sue. Anthropic paid authors one and a half billion dollars.\nEurope: disclose. You must publish what you trained on, and Munich ruled against OpenAI.\nChina: label. Every AI image must carry one.\nBrazil: pay? The Senate voted opt-out and payment. The Chamber has not.\nFive blocs, five answers. That is multipolarity. In CAGE terms, administrative distance just exploded. It is a country risk memo, for a picture.\nMarie?",
+"What is one book worth?\nAnthropic paid authors about 3,000 dollars per book. That is the price of peace.\n[→] The price of war: in the US, wilful infringement can cost up to 150,000 dollars per work. Multiply by millions of works.\n[→] So for a CEO the question is simple: is it cheaper to pay creators before, or after?",
+"So how do you enter this new market? We see four lanes. [→ for each]\nLitigate. Disney and Universal sue Midjourney: it raises the price of taking.\nLicense. The same Disney rents out its catalogue to OpenAI and takes a stake.\nBuild. Adobe trains its own model, Firefly, on licensed content and pays contributors.\nOffshore. Stability AI trained outside the UK, so in London Getty had to drop its training claim.\n[→] It is the entry-mode ladder from class: more control, more exposure. And Disney is a dynamic capability: it sensed, it seized, it transformed.\nRaphaël?",
+"Where does the cargo go by 2030? Three routes. [→ for each]\nA licence economy: AI pays, like streaming.\nOne model per bloc: American, European, Chinese.\nA permissive race: the most open countries attract the labs.\n[→] Two signals to watch: Brazil's vote on PL 2338, and the EU Court of Justice, not before 2027.",
+"Our advice, in four verbs. Trace. License. Choose. Label.\n[→] And one confession. Every photograph you just saw was generated by AI. We paid no photographer. So this is not theory: we did it too.\n[→] Now you are the customs officer at the Brazilian border. Same case as before. Hands up: A... B... C. [keys A / B / C, then ENTER for the stamp]\nThe room has stamped. Who wants to defend their vote?"];
+const CASE='An AI trained in the US on <i>Brazilian artists</i> sells images in Europe. Who should be paid?';
+const OPT=[["A","<b>Nobody.</b> The machine learns like a student.","Admitted free"],["B","<b>The artists,</b> wherever the AI is sold.","Pay the artists"],["C","<b>Only if</b> the output copies a work.","Only if it copies"]];
+const V={a:[0,0,0],b:[0,0,0]};
+try{const s=JSON.parse(localStorage.getItem('ft3')||'null');if(s&&s.a&&s.b){V.a=s.a;V.b=s.b}}catch(e){}
+const save=()=>{try{localStorage.setItem('ft3',JSON.stringify(V))}catch(e){}};
+const pct=(a,i)=>{const t=a[0]+a[1]+a[2];return t?Math.round(a[i]*100/t):0};
+const bar=(c,l,a,i)=>`<div class="bar ${c}"><span>${l}</span><span class="trk"><span class="fil" style="width:${pct(a,i)}%"></span></span><span class="val">${a[i]} · ${pct(a,i)}%</span></div>`;
+function drawVotes(){
+  document.getElementById('v1').innerHTML=`<div class="case">${CASE}</div>`+OPT.map((o,i)=>`<div class="o"><div class="L">${o[0]}</div><div><div class="tx">${o[1]}</div>${bar('','hands',V.a,i)}</div></div>`).join('')+`<div class="hint">Show of hands. Keys A, B, C add a hand. Shift removes one.</div>`;
+  const ta=V.a[0]+V.a[1]+V.a[2],tb=V.b[0]+V.b[1]+V.b[2];let h='Same case. Keys A, B, C, then Enter to stamp.';
+  if(ta&&tb){let m=0,k=0;for(let i=0;i<3;i++){const d=pct(V.b,i)-pct(V.a,i);if(Math.abs(d)>Math.abs(m)){m=d;k=i}}h=m?`Biggest move since the first vote: <b>${OPT[k][0]} ${m>0?'+':''}${m} points</b>. Enter to stamp.`:'The room did not move. Enter to stamp.'}
+  document.getElementById('v2').innerHTML=`<div class="case">${CASE}</div>`+OPT.map((o,i)=>`<div class="o"><div class="L">${o[0]}</div><div><div class="tx">${o[1]}</div>${bar('was','before',V.a,i)}${bar('','now',V.b,i)}</div></div>`).join('')+`<div class="hint">${h}</div>`;
+}
+const S=[...document.querySelectorAll('.slide')];let cur=0,step=0,busy=false;const PRINT=/print/.test(location.search);
+if(PRINT)document.body.classList.add('print');
+const maxStep=s=>Math.max(0,...[...s.querySelectorAll('[data-step]')].map(e=>+e.dataset.step));
+function applySteps(s,st){s.querySelectorAll('[data-step]').forEach(e=>{e.classList.toggle('on',+e.dataset.step<=st)});
+  if(s.id==='s2'){s.querySelectorAll('.keep').forEach(e=>e.classList.toggle('gone',st>=2));s.querySelector('h1').style.opacity=st>=2?.0:1}
+  if(s.id==='s7'){s.querySelector('.verbs').classList.toggle('gone',st>=1);s.querySelector('.confess').classList.toggle('gone',st>=2);s.querySelector('h1').style.transition='transform .6s, opacity .6s';s.querySelector('h1').style.transform=st>=2?'translateY(-40px) scale(.62)':'';s.querySelector('h1').style.transformOrigin='0 0'}
+  if(s.id==='s4')price(st>=1)}
+let priceState=null;
+function price(hi){if(priceState===hi)return;priceState=hi;const el=document.getElementById('price'),o={v:hi?3000:150000};
+  const fmt=v=>Math.round(v).toLocaleString('en-US');
+  if(PRINT){el.textContent=fmt(hi?150000:3000)}else gsap.to(o,{v:hi?150000:3000,duration:hi?2.4:.6,ease:hi?'power3.in':'power2.out',onUpdate:()=>el.textContent=fmt(o.v)});
+  document.getElementById('labA').style.opacity=hi?0:1;document.getElementById('labB').style.opacity=hi?1:0;
+  el.parentElement.style.transition='color 1.2s '+(hi?'1.4s':'0s');el.parentElement.style.color=hi?'var(--sodium)':''}
+function meta(){const s=S[cur];document.getElementById('src').textContent=s.dataset.src;document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;
+  document.getElementById('prog').style.width=((cur+(maxStep(s)?step/maxStep(s):1))/S.length*100)+'%';
+  document.getElementById('nh').textContent=`SLIDE ${cur+1} · ${s.dataset.who} · TARGET ${s.dataset.time}`;document.getElementById('nb').textContent=NOTES[cur];
+  history.replaceState(null,'','#'+(cur+1))}
+function enter(s){s.classList.add('active');void s.offsetWidth;s.classList.add('in');
+  if(!PRINT){gsap.fromTo(s.querySelector('.bg'),{scale:1},{scale:1.09,duration:26,ease:'none'});
+    if(s.id==='s2'){const o={v:0};gsap.to(o,{v:24,duration:1.6,delay:.5,ease:'power2.out',onUpdate:()=>document.getElementById('n24').textContent=Math.round(o.v)})}}}
+function go(n,st){if(busy||n<0||n>=S.length)return;const old=S[cur],nw=S[n];
+  const swap=()=>{old.classList.remove('active','in','leaving');gsap.killTweensOf(old.querySelector('.bg'));cur=n;step=st;priceState=null;applySteps(nw,st);enter(nw);meta();if(n===6)document.getElementById('stamp').style.opacity=0};
+  if(PRINT||old===nw){swap();return}
+  busy=true;gsap.timeline({onComplete:()=>busy=false}).set('#wipe',{xPercent:0,x:0,transform:'translateX(-101%)'})
+    .to('#wipe',{x:'101%',duration:.5,ease:'power3.in',onComplete:swap}).to('#wipe',{x:'203%',duration:.6,ease:'power3.out'})}
+function next(){if(busy)return;const m=maxStep(S[cur]);if(step<m){step++;applySteps(S[cur],step);meta()}else go(cur+1,0)}
+function prev(){if(busy)return;if(step>0){step--;applySteps(S[cur],step);meta()}else if(cur>0)go(cur-1,maxStep(S[cur-1]))}
+function voting(){return (cur===1&&step===2)?'a':(cur===6&&step===2)?'b':null}
+function stampIt(){const w=V.b.indexOf(Math.max(...V.b));document.getElementById('stampT').textContent=OPT[w][2];
+  gsap.fromTo('#stamp',{opacity:0,scale:3},{opacity:.9,scale:1,duration:.28,ease:'power4.in',onComplete:()=>gsap.fromTo('#stage',{x:0,y:0},{y:7,duration:.05,yoyo:true,repeat:3,clearProps:'x,y',onComplete:fit})})}
+let t0=null,acc=0;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function tick(){const s=acc+(t0?(Date.now()-t0)/1000:0),e=document.getElementById('timer');e.textContent=fmt(s)+' / 07:00';e.classList.toggle('late',s>=390)}
+function timer(){const e=document.getElementById('timer');if(!e.classList.contains('on')){e.classList.add('on');t0=Date.now();setInterval(tick,250)}else if(t0){acc+=(Date.now()-t0)/1000;t0=null}else t0=Date.now();tick()}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase(),v=voting();
+  if(v&&'abc'.includes(k)&&k.length===1){const i='abc'.indexOf(k);V[v][i]=Math.max(0,V[v][i]+(e.shiftKey?-1:1));save();drawVotes();return}
+  if(v==='b'&&e.key==='Enter'){stampIt();return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(k==='n')document.getElementById('notes').classList.toggle('on');
+  else if(k==='t')timer();
+  else if(k==='r'&&e.shiftKey){V.a=[0,0,0];V.b=[0,0,0];save();drawVotes()}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  else if(e.key==='Escape')document.getElementById('notes').classList.remove('on')});
+document.getElementById('bn').onclick=next;document.getElementById('bp').onclick=prev;
+function fit(){const st=document.getElementById('stage'),s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);
+window.jump=(n,st)=>{S.forEach(x=>x.classList.remove('active','in'));cur=n;step=st==null?maxStep(S[n]):st;priceState=null;applySteps(S[n],step);enter(S[n]);meta()};
+drawVotes();fit();const h=(parseInt(location.hash.slice(1))||1)-1;cur=Math.min(Math.max(h,0),S.length-1);applySteps(S[cur],0);enter(S[cur]);meta();
+S.slice(1).forEach(s=>{const i=new Image();i.src=s.querySelector('.bg').style.backgroundImage.slice(5,-2)});
+</script>
+</body>
+</html>
